@@ -206,6 +206,9 @@
           Condition="'$(SourceControlInformationFeatureSupported)' == 'true' And
                      '$(IsPackable)' == 'true'">
     <PropertyGroup>
+      <!-- devlooped repos publish their docs to https://devlooped.com/[repo] -->
+      <PackageProjectUrl Condition="'$(PackageProjectUrl)' == '' and '$(PublishRepositoryUrl)' == 'true' and
+                                    $([System.Text.RegularExpressions.Regex]::IsMatch('$(RepositoryUrl)', '(?i)^https://github\.com/devlooped/[^/]+/?$'))">$([System.Text.RegularExpressions.Regex]::Replace('$(RepositoryUrl)', '(?i)^https://github\.com/devlooped/(.+?)(\.git)?/?$', 'https://devlooped.com/$1'))</PackageProjectUrl>
       <PackageProjectUrl Condition="'$(PackageProjectUrl)' == '' and '$(PublishRepositoryUrl)' == 'true'">$(RepositoryUrl.Replace('.git', ''))</PackageProjectUrl>
       <PackageDescription>$(Description)</PackageDescription>
       <PackageReleaseNotes Condition="'$(RepositoryUrl)' != '' and Exists('$(MSBuildThisFileDirectory)..\changelog.md')">$(RepositoryUrl.Replace('.git', ''))/blob/main/changelog.md</PackageReleaseNotes>
